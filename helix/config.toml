@@ -1,4 +1,3 @@
-# theme = "dracula"
 # theme = "my_mocha"
 theme = "dracula"
 
@@ -17,10 +16,16 @@ hidden = true
 git-ignore = false
 
 [keys.normal.space]
-# 'space + n' pour masquer les numéros (n comme "No numbers")
+# 'space + n' to hide line numbers (n for "No numbers")
 n = [":set gutters.layout [\"diagnostics\",\"spacer\",\"diff\"]"]
-# 'space + l' pour réafficher les numéros (l comme "Line numbers")
+# 'space + l' to show line numbers again (l for "Line numbers")
 l = [":set gutters.layout [\"diagnostics\",\"line-numbers\",\"spacer\",\"diff\"]"]
+# 'space + s' in normal mode (e.g. line selection via 'x') to send selection to IPython
+s = ":pipe-to hx-send-ipython"
+
+[keys.select.space]
+# 'space + s' in select mode (extended selection via 'v') to send selection to IPython
+s = ":pipe-to hx-send-ipython"
 
 [editor.lsp]
 display-messages = true
