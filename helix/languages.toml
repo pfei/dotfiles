@@ -143,3 +143,13 @@ name = "jsx"
 language-servers = ["typescript-language-server"]
 auto-format = true
 formatter = { command = "prettier", args = ["--parser", "babel"] }
+
+[[language]]
+name = "nginx"
+file-types = [
+  "nginx",
+  { glob = "nginx.conf" },
+  { glob = "*/nginx/*.conf" },
+  { glob = "*/sites-available/*" },
+  { glob = "*/sites-enabled/*" },
+]
