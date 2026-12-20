@@ -71,7 +71,7 @@ Essential for general workflows and compiling isolated Python environments with 
 
 ```bash
 sudo apt update && sudo apt install -y \
-curl git zsh tmux kitty xclip yad shfmt \
+curl git zsh tmux kitty xclip yad shfmt jq pipx \
 fonts-noto-color-emoji \
 build-essential libssl-dev zlib1g-dev libbz2-dev \
 libreadline-dev libsqlite3-dev libncursesw5-dev \
@@ -132,6 +132,13 @@ npm install -g typescript typescript-language-server
 > The `install.py` script automatically symlinks `typescript-language-server`
 > from the active NVM Node version into `~/.local/bin` so Helix can find it
 > without loading NVM at startup.
+
+```bash
+# Python CLI tools (isolated via pipx)
+pipx install ruff
+pipx install mdformat
+pipx inject mdformat mdformat-gfm mdformat-myst
+```
 
 ### 3. Server Configuration (Optional)
 
@@ -308,7 +315,7 @@ Terminal multiplexer configured for ergonomics and speed:
 
 - **Configuration**: `helix/config.toml` → `~/.config/helix/config.toml`
 - **Language Support**: `helix/languages.toml` → `~/.config/helix/languages.toml` — configures
-  auto-formatting for Python (Ruff), Bash (shfmt), Markdown (mdformat), and JSON (jq), with debugpy integration for Python.
+  auto-formatting for Python (Ruff), Bash (shfmt), Markdown (mdformat + GFM/MyST plugins), and JSON (jq), with debugpy integration for Python.
 - **Theme**: Custom `my_mocha` theme (inherits Catppuccin Mocha with adjusted statusline colors)
   → `~/.config/helix/themes/my_mocha.toml`
 - **AppImage Management**: Automatically symlinks `hx` directly to the AppImage
@@ -418,4 +425,4 @@ ______________________________________________________________________
 
 MIT License — see LICENSE for details.
 
-Last updated: June 2026
+Last updated: December 2026
