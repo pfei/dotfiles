@@ -71,13 +71,13 @@ includeInlayFunctionLikeReturnTypeHints = true
 name = "typescript"
 language-servers = ["typescript-language-server"]
 auto-format = true
-formatter = { command = "prettier", args = ["--parser", "typescript"] }
+formatter = { command = "npx", args = ["--no", "--", "prettier", "--stdin-filepath", "%{buffer_name}"] }
 
 [[language]]
 name = "tsx"
 language-servers = ["typescript-language-server"]
 auto-format = true
-formatter = { command = "prettier", args = ["--parser", "babel-ts"] }
+formatter = { command = "npx", args = ["--no", "--", "prettier", "--stdin-filepath", "%{buffer_name}"] }
 
 [language-server.gopls]
 command = "gopls"
@@ -132,17 +132,17 @@ name = "gotmpl"
 auto-format = true
 language-servers = ["gopls"]
 
-
 [[language]]
 name = "javascript"
 language-servers = ["typescript-language-server"]
 auto-format = true
+formatter = { command = "npx", args = ["--no", "--", "prettier", "--stdin-filepath", "%{buffer_name}"] }
 
 [[language]]
 name = "jsx"
 language-servers = ["typescript-language-server"]
 auto-format = true
-formatter = { command = "prettier", args = ["--parser", "babel"] }
+formatter = { command = "npx", args = ["--no", "--", "prettier", "--stdin-filepath", "%{buffer_name}"] }
 
 [[language]]
 name = "nginx"
