@@ -17,7 +17,7 @@ export WORKON_HOME=$HOME/venvs
 export NVM_DIR="$HOME/.nvm"
 
 _nvm_lazy_init() {
-  unfunction nvm node npm npx yarn 2>/dev/null
+  unfunction nvm node npm npx yarn freebuff 2>/dev/null
   if [[ -s "$NVM_DIR/nvm.sh" ]]; then
     source "$NVM_DIR/nvm.sh"
     [[ -s "$NVM_DIR/bash_completion" ]] && source "$NVM_DIR/bash_completion"
@@ -34,6 +34,7 @@ node() { _nvm_lazy_init; command node "$@" }
 npm()  { _nvm_lazy_init; command npm "$@" }
 npx()  { _nvm_lazy_init; command npx "$@" }
 yarn() { _nvm_lazy_init; command yarn "$@" }
+freebuff() { _nvm_lazy_init; command freebuff "$@" }
 
 # --- Go ---
 export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin
